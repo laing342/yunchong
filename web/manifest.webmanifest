@@ -1,0 +1,17 @@
+{
+  "name": "云宠 CloudPet",
+  "short_name": "云宠",
+  "description": "Q版桌面萌宠陪伴网页版",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFF5EA",
+  "theme_color": "#FF9F43",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

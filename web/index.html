@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="云宠" />
+  <meta name="theme-color" content="#FF9F43" />
+  <title>云宠 CloudPet</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-cream">
+  <div id="toast" class="toast hidden"></div>
+
+  <header class="topbar">
+    <div class="coin-pill">🪙 <span id="coins">60</span></div>
+    <h1 class="app-title">云宠</h1>
+    <button id="open-settings" class="icon-btn" aria-label="设置">⚙️</button>
+  </header>
+
+  <main class="main-content">
+    <!-- Tab 1: 小窝 -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="glass-card header-card">
+        <div class="header-row">
+          <div>
+            <div class="pet-title-row">
+              <strong id="pet-name">团子</strong>
+              <span id="pet-level" class="badge">Lv.1 幼崽期</span>
+            </div>
+            <p id="pet-status" class="sub-text">团子心情超好，蹭了蹭你</p>
+          </div>
+          <span id="pet-mood" class="mood-pill">开心</span>
+        </div>
+        <div class="exp-bar-wrap">
+          <div id="exp-bar" class="exp-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="glass-card pet-stage" id="pet-stage">
+        <div id="speech-bubble" class="speech-bubble hidden"></div>
+        <div id="pet-svg-wrap" class="pet-svg-wrap"></div>
+        <p class="hint-text">轻点宠物可以摸摸它、听它说话</p>
+      </div>
+
+      <div class="glass-card stats-card">
+        <div class="stat-row">
+          <span>🍖 饱食度</span>
+          <div class="progress-track"><div id="bar-hunger" class="progress-fill orange"></div></div>
+          <span id="val-hunger" class="stat-num">80%</span>
+        </div>
+        <div class="stat-row">
+          <span>💖 心情值</span>
+          <div class="progress-track"><div id="bar-happiness" class="progress-fill pink"></div></div>
+          <span id="val-happiness" class="stat-num">85%</span>
+        </div>
+        <div class="stat-row">
+          <span>⚡ 精力值</span>
+          <div class="progress-track"><div id="bar-energy" class="progress-fill mint"></div></div>
+          <span id="val-energy" class="stat-num">90%</span>
+        </div>
+      </div>
+
+      <div class="action-grid">
+        <button id="btn-feed" class="action-btn orange">🐟 喂食</button>
+        <button id="btn-play" class="action-btn pink">🎾 陪玩</button>
+        <button id="btn-sleep" class="action-btn indigo">🌙 睡觉</button>
+      </div>
+
+      <div class="pwa-tip">
+        iPhone Safari 点底部「分享」→「添加到主屏幕」，即可像 App 一样全屏养宠
+      </div>
+    </section>
+
+    <!-- Tab 2: 商店与装扮 -->
+    <section id="tab-shop" class="tab-panel">
+      <div class="glass-card row-card">
+        <div>
+          <strong>每日打卡领零花钱</strong>
+          <p class="sub-text">每天可领取 40 金币 + 25 经验</p>
+        </div>
+        <button id="btn-checkin" class="primary-btn">签到</button>
+      </div>
+
+      <h2 class="section-title">我的背包（点击使用）</h2>
+      <div id="inventory-list" class="glass-card list-card"></div>
+
+      <h2 class="section-title">萌宠商店</h2>
+      <div id="shop-list" class="glass-card list-card"></div>
+
+      <h2 class="section-title">小窝主题换肤</h2>
+      <div id="theme-list" class="glass-card theme-grid"></div>
+    </section>
+
+    <!-- Tab 3: 陪伴与日记 -->
+    <section id="tab-focus" class="tab-panel">
+      <div class="glass-card focus-card">
+        <strong>专注陪伴模式</strong>
+        <p class="sub-text">选个时长让宠物陪你学习/工作，完成后奖励 25 金币 + 30 经验</p>
+        <div id="focus-idle" class="focus-btns">
+          <button class="primary-btn" data-mins="15">15 分钟</button>
+          <button class="primary-btn" data-mins="25">25 分钟</button>
+          <button class="primary-btn" data-mins="45">45 分钟</button>
+        </div>
+        <div id="focus-running" class="focus-running hidden">
+          <div id="focus-timer" class="focus-timer">25:00</div>
+          <button id="btn-stop-focus" class="danger-btn">提前结束</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">宠物成长日记</h2>
+      <div id="diary-list" class="glass-card list-card"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab-item active" data-tab="tab-home">🏠<span>小窝</span></button>
+    <button class="tab-item" data-tab="tab-shop">🛍️<span>商店</span></button>
+    <button class="tab-item" data-tab="tab-focus">⏱️<span>陪伴</span></button>
+  </nav>
+
+  <!-- 设置弹窗 -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-backdrop" id="close-settings-bg"></div>
+    <div class="modal-sheet glass-card">
+      <h3>宠物设置</h3>
+      <label class="field-label">宠物名字</label>
+      <input id="input-name" class="text-input" type="text" maxlength="12" />
+      <label class="field-label">宠物品种</label>
+      <div id="species-picker" class="species-grid"></div>
+      <div class="modal-actions">
+        <button id="btn-cancel-settings" class="ghost-btn">取消</button>
+        <button id="btn-save-settings" class="primary-btn">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
